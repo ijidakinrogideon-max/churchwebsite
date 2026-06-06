@@ -1,0 +1,43 @@
+#searchSermons{
+    width:100%;
+    max-width:500px;
+    padding:15px;
+    margin:30px auto;
+    display:block;
+    border-radius:10px;
+    border:none;
+}
+
+.category-filter{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin:40px 0;
+}
+
+.filter-btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#222;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.filter-btn:hover{
+    background:gold;
+    color:black;
+}
+
+.filter-btn.active{
+    background:gold;
+    color:black;
+}
+
+body{
+    background:#23000b;
+    color:#ddd; 
+    font-family:Arial, sans-serif;
+}

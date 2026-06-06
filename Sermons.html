@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sermons</title>
+    <link rel="stylesheet" href="sermonstylesheet.css">
+</head>
+
+<script>
+const searchInput = document.getElementById("searchSermons");  
+const sermonCards = document.querySelectorAll(".sermon-card");
+searchInput.addEventListener("input", () => {
+    const searchTerm = searchInput.value.toLowerCase();
+
+    sermonCards.forEach(card => {
+        const title = card.querySelector("h2").textContent.toLowerCase();
+        const description = card.querySelector("p").textContent.toLowerCase();
+
+        if(title.includes(searchTerm) || description.includes(searchTerm)){
+            card.style.display = "block";
+        }else{
+            card.style.display = "none";
+        }
+    });
+});
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        const filter = button.getAttribute("data-filter");  
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+        sermonCards.forEach(card => {
+            const category = card.getAttribute("data-category");  
+            if(filter === "all" || category === filter){
+                card.style.display = "block";
+            }else{
+                card.style.display = "none";
+            }
+        });
+    });
+});
+
+</script>
+
+<body>
+    <h1>Sermons</h1>
+    <input type="text" id="searchSermons" placeholder="Search sermons...">
+
+    <div class="sermon-card">
+        <h2>Faith in Action</h2>
+        <p>Discover how to live out your faith through practical steps and real-life examples.</p>
+    </div>
+
+    <div class="sermon-card">
+        <h2>Overcoming Fear</h2>
+        <p>Learn how to conquer fear and anxiety through trust in God's promises.</p>
+    </div>          
+
+    <div class="sermon-card">
+        <h2>Living in God's Grace</h2>
+        <p>Explore the transformative power of God's grace in our daily lives.</p>
+    </div>
+
+    <div class="sermon-card">
+        <h2>Walking in the Spirit</h2>
+        <p>Understand how to cultivate a deeper relationship with the Holy Spirit.</p>
+    </div>
+
+    <div class="sermon-card">
+        <h2>Hope in Difficult Times</h2>
+        <p>Find encouragement and hope through God's word during challenging seasons.</p>
+    </div>
+
+
+    <div class="category-filter">
+
+    <button class="filter-btn active" data-filter="all">
+        All Sermons
+    </button>
+
+    <button class="filter-btn" data-filter="faith">
+        Faith
+    </button>
+
+    <button class="filter-btn" data-filter="prayer">
+        Prayer
+    </button>
+
+    <button class="filter-btn" data-filter="healing">
+        Healing
+    </button>
+
+    <button class="filter-btn" data-filter="salvation">
+        Salvation
+    </button>
+
+    <button class="filter-btn" data-filter="family">
+        Family
+    </button>
+
+</div>
+
+<div class="sermon-card" data-category="faith">
+
+    <iframe
+    width="100%"
+    height="220"
+    src="https://www.youtube.com/embed/VIDEO_ID_1"
+    allowfullscreen>
+    </iframe>
+
+    <div class="sermon-content">
+        <h3>The Power of Faith</h3>
+        <p>Pastor John Doe</p>
+    </div>
+
+</div>
+
+<div class="sermon-card" data-category="prayer">
+
+    <iframe
+    width="100%"
+    height="220"
+    src="https://www.youtube.com/embed/VIDEO_ID_2"
+    allowfullscreen>
+    </iframe>
+
+    <div class="sermon-content">
+        <h3>Effective Prayer</h3>
+        <p>Pastor Jane Smith</p>
+    </div>
+
+</div>
+
+<div class="sermon-card" data-category="healing">
+
+    <iframe
+    width="100%"
+    height="220"
+    src="https://www.youtube.com/embed/VIDEO_ID_3"
+    allowfullscreen>
+    </iframe>
+
+    <div class="sermon-content">
+        <h3>Healing in Christ</h3>
+        <p>Pastor Mark Johnson</p>
+    </div>  
+
+</div>
+
+<div class="sermon-card" data-category="salvation">
+
+    <iframe
+    width="100%"
+    height="220"
+    src="https://www.youtube.com/embed/VIDEO_ID_4"
+    allowfullscreen>
+    </iframe>
+
+    <div class="sermon-content">
+        <h3>Salvation through Jesus</h3>
+        <p>Pastor Emily Davis</p>
+    </div>
+
+</div>
+
+<div class="sermon-card" data-category="family">
+
+    <iframe
+    width="100%"
+    height="220"
+    src="https://www.youtube.com/embed/VIDEO_ID_5"
+    allowfullscreen>
+    </iframe>
+
+    <div class="sermon-content">
+        <h3>Building Strong Families</h3>
+        <p>Pastor Michael Brown</p>
+    </div>  
+
+</div>
+
+
+
+
+</body>
+</html>

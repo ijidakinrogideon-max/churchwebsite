@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Living Word Of God Bible Church</title>
+
+<link rel="stylesheet" href="style.css">" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+</style>
+</head>
+
+<script>
+
+// Dark-Light Mode
+
+const toggleButton = document.getElementById("themeToggle");
+
+toggleButton.addEventListener("click", () => {
+
+    document.body.classList.toggle("light-mode");
+
+    if(document.body.classList.contains("light-mode")){
+        toggleButton.textContent = "☀️";
+    }else{
+        toggleButton.textContent = "🌙";
+    }
+
+});
+
+
+// Language Translations
+
+const translations = {
+
+    en:{
+        heroTitle:"Experience God's Presence",
+        heroText:"A place of worship, transformation, miracles, and community.",
+        whyTitle:"Why Join Us?"
+    },
+
+    nl:{
+        heroTitle:"Ervaar Gods Aanwezigheid",
+        heroText:"Een plaats van aanbidding, transformatie, wonderen en gemeenschap.",
+        whyTitle:"Waarom Bij Ons Aansluiten?"
+    },
+
+    fr:{
+        heroTitle:"Découvrez la Présence de Dieu",
+        heroText:"Un lieu d'adoration, de transformation, de miracles et de communion.",
+        whyTitle:"Pourquoi Nous Rejoindre ?"
+    }
+
+};
+
+
+document.getElementById("languageSwitcher")
+.addEventListener("change", function(){
+
+    let lang = this.value;
+
+    document.getElementById("hero-title").textContent =
+    translations[lang].heroTitle;
+
+    document.getElementById("hero-text").textContent =
+    translations[lang].heroText;
+
+    document.getElementById("why-title").textContent =
+    translations[lang].whyTitle;
+
+});
+
+localStorage.setItem("theme","light");
+localStorage.getItem("theme");
+
+localStorage.setItem("language","nl");
+localStorage.getItem("language");
+
+</script>
+
+<body>
+
+<div class="controls">
+
+    <select id="languageSwitcher">
+        <option value="en">English</option>
+        <option value="nl">Nederlands</option>
+        <option value="fr">Français</option>
+    </select>
+
+    <button id="themeToggle">
+        🌙
+    </button>
+
+</div>
+
+<header>
+
+<div class="logo">LWOGBC.ORG</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="About.html">About</a>
+<a href="Sermons.html">Sermons</a>
+<a href="Events.html">Events</a>
+<a href="Give.html">Give</a>
+<a href="Contact.html">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1 id="hero-title">Experience God's Presence</h1>
+
+<p id="hero-text">
+A place of worship, transformation, miracles, and community.
+Join us every Sunday and grow deeper in your walk with Christ.
+</p>
+
+<a href="#" class="btn">Plan Your Visit</a>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 id="why-title" class="section-title">Why Join Us?</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3 id="worship-title">Powerful Worship</h3>
+<p>Experience life-changing worship and an atmosphere where God moves.</p>
+</div>
+
+<div class="card">
+<h3 id="teaching-title">Biblical Teaching</h3>
+<p>Relevant messages rooted in scripture and practical for everyday life.</p>
+</div>
+
+<div class="card">
+<h3 id="community-title">Strong Community</h3>
+<p>Connect with believers through groups, outreach, and fellowship.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="live">
+
+<h2 class="section-title">Watch Live</h2>
+
+<video src="Sunday service - 2026 03 29 09:27 CEST - Recording.mpeg" controls></video>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Upcoming Events</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3 id="sunday-service-title">Sunday Service</h3>
+<p>Every Sunday • 9:30 AM</p>
+</div>
+
+<div class="card">
+<h3 id="prayer-night-title">Prayer Night</h3>
+<p>Every Friday • 10:00 PM</p>
+</div>
+
+<div class="card">
+<h3 id="triumph-concert-title">Sound of Triumph Concert</h3>
+<p>October 25, 2026</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="give">
+
+<h2 id="give-title">Support The Mission</h2>
+
+<p id="give-text" style="margin-bottom:30px;">
+Help us spread the Gospel around the world.
+</p>
+
+<button>Give Online</button>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 Coutrtesy of  The Living Word Of God Bible Church | All Rights Reserved
+</p>
+
+</footer>
+
+</body>
+</html>
